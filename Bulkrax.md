@@ -79,7 +79,7 @@ These means that only these workers can process the imports so we need to make s
 settings page and the workers have active pods on the Kubernetes platform.
 
 # Common Issues and How to debug and fix them
-- Importers appears not to be running or progressing: Import mode is off and/or the tenant import workers are not there.
+- Importers appears not to be running or progressing: Import mode is off and/or the tenant import workers are not there or they have no pods assigned.
 - Some of the imported items show a `FileNotFound` error. This normally means the Google Cloud folder is not correctly mounted.
 
 # Debugging Process
