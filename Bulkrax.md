@@ -81,3 +81,22 @@ settings page and the workers have active pods on the Kubernetes platform.
 # Common Issues and How to debug and fix them
 - Importers appears not to be running or progressing: Import mode is off and/or the tenant import workers are not there.
 - Some of the imported items show a `FileNotFound` error. This normally means the Google Cloud folder is not correctly mounted.
+
+# Debugging Process
+
+## Login to Dashboard
+
++ Go to Importers
++ Click on import
++ See the errors possibly listed
++ Click to see stack trace
+
+## In the console
+
+To rerun inside of console:
+
+```
+e = Bulkrax::Entry.find(ID_FROM_DASHBOARD_JOB)
+e.build
+```
+
