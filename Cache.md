@@ -1,7 +1,9 @@
 Caching can be enabled or disabled per tenant with the FlipFlop feature cache_api. Every time we switch into a tenant account, if the tenant has enabled caching, we tell ActionController to enable it and use the tenants Redis endpoint as cache storage. If it is not enabled, we tell Rails to use the Filesystem in case it needs to store something.
 ​
+
 All this happens in `HykuAddons::AccountBehavior.switch!`. The method calls `setup_tenant_cache` which does all the configuration previously mentioned. Once the cache is set, we need to add cache tags to all of the views we want to be cached. The trickiest part of Rails caching is generating keys which are unique enough and will be invalidated when any of the data, that we need to represent, changes. 
 ​
+
 Let's take a look at `views/hyku/api/v1/work/_work.json.jbuilder` that the API uses to render work metadata:
 ​
 ```ruby
