@@ -59,12 +59,12 @@ The most versatile validation is `ValidateCsvImporterEntryJob` which allows pass
 a string with the validator class name that the job instantiates to run the validation. This allows running any validator
 subclass directly from the rake tasks, using an invocation with the format of:
 
-`rake hyku:validations:importers:entries:csv[tenant_uuid:entry_id:validator_class_name]`
+`rake hyku:validations:importers:csv[tenant_uuid:entry_id:validator_class_name]`
 
 like:
 
 ```
-rake hyku:validations:importers:entries:csv[123abc:42:HykuAddons::Validations::RedlandsCsvValidationsService]
+rake hyku:validations:importers:csv[123abc:42:HykuAddons::Validations::RedlandsCsvValidationsService]
 ```
 
 Which will run a `RedlandsCsvValidationsService` against the `Bulkrax::Entry` with id 42 included in the account with
