@@ -34,3 +34,19 @@ end
 ````
 
 If you want a test performed immediately please call `ActiveJob::Base.queue_adapter = :inline` in your test (or a before block).
+
+# Keep your tests fast by not using the database
+
+In order to keep the test suite running efficiently we need to ensure that each test commits as little as possible to the database.  In general therefore you should use FactoryBot's `build` or `build_stubbed` method instead of `create` whenever possible. This way the objects are loaded only into memory and not into the database.  When you want the object to be as close to a created object as possible, use `build_stubbed`.  This will assign an `id` etc.  When you are testing model validation, triggering of jobs etc, you may need to call `build` instead.  When you are not using factories, please use `new` without `save` when ever possible.
+
+To confirm that your tests do not use the database unnecessarily run the following command:
+````
+docker-compose exec FDOC=1 bin/rspec spec/your_spec.rb
+````
+This will output an analysis, with details to help you refactor your test: 
+````
+[TEST PROF INFO] FactoryDoctor report
+
+Total (potentially) bad examples: 1
+Total wasted time: 00:00.046
+````
