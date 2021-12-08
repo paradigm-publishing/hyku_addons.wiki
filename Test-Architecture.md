@@ -13,6 +13,10 @@ To test a job has been enqueued wrap the actions you expect to enqueue it in a b
 expect do
   # Some actions
 end.to have_enqueued_job(JobClass).with(some_model, attribute: "some value").exactly(:once)
+
+# Or... 
+
+expect { }.to have_enqueued_job(JobClass)
 ````
 
 If this is not possible and some jobs will have to run, we should ensure that only jobs specifically relevant to that test are run.  This can be achieved by naming the tests in a `perform_enqueued_jobs` block:
