@@ -2,7 +2,7 @@
 
 ## TL;DR
 
-If everything is already configured and you're already [connected to the correct cluster and region](https://gist.github.com/prdanelli/907309d0e9e47cc53c5fccaa5211ce59#switching-between-ahus-clusters): 
+If everything is already configured and you're already [connected to the correct cluster and region](https://github.com/ubiquitypress/hyku_addons/wiki/Google-Cloud:-Adding-a-new-cluster#switching-between-ahus-clusters): 
 
 ```
 helm repo update; 
