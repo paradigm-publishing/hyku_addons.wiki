@@ -1,12 +1,6 @@
-# Local Development
-
 Refer to this wiki for a guide to setting up HykuAddons and setting up the multitenancy: https://github.com/ubiquitypress/hyku_addons/wiki/Hyku:-Setup-HykuAddons
 
-## Development
-
-The rails server will be running at http://hyku.docker and tenants will be subdomains like http://tenant1.hyku.docker.
-
-Check out the code then initialize the internal test hyku application:
+Check out the repository then initialize the internal test hyku application (if you have any issues, check out the issues section at the bottom of this article):
 
 ```bash
 git submodule init
@@ -19,20 +13,9 @@ docker-compose up --build
 
 # If you are using Docker, you will need to do the `hyku_addons:install` within the container
 docker-compose exec web bundle exec rails g hyku_addons:install
-
-# If you see an error where by Zookeeper cannot be installed via Bundler, the following should work:
-CFLAGS=-Wno-error=format-overflow gem install zookeeper -v '1.4.11' --source 'https://rubygems.org/'
-
-# If you get the following Postgres error "Could not create Makefile due to some reason, probably lack of necessary libraries and/or headers", you may need to install Postgres, which on Ubuntu/Debian linux can be done with the following:
-
-sudo apt install postgresql-server-dev-all
-
-# You can then install Postgress natively:
-
-gem install pg -v '1.2.3' --source 'https://rubygems.org/'
 ```
 
-### Docker
+## Docker
 
 Running a docker development environment is possible by running:
 
@@ -46,9 +29,18 @@ Attaching to the hyku container to run commands can be done by running:
 docker-compose exec web /bin/bash
 ```
 
-#### Docker Runner
+## Debugging
 
-Normally Rails commands like `rails console` and `rspec` are run by connecting to the main `web` container with a `bash` shell. This has several problems however, for example, if you were running your slow tests and accidentally stopped the web container, your tests would also be closed as the connection to the `web` container was unvailable. Another issue is that when you need to `bundle install`, you would normally be required to start the `web` container, connect to it via `bash` and then run `bundle install`, before closing the container and restarting it.
+Byebug is installed and can be used in tests and the running rails server. You will need to start your web containers in 'detached' mode and then attach to the container to interact with byebug:
+
+```bash
+docker-compose up -d
+docker attach hyku_addons_web_1
+```
+
+## Docker Runner
+
+Normally Rails commands like `rails console` and `rspec` are run by connecting to the main `web` container with a `bash` shell. This has several problems however, for example, if you were running your slow tests and accidentally stopped the web container, your tests would also be closed as the connection to the `web` container was unavailable. Another issue is that when you need to `bundle install`, you would normally be required to start the `web` container, connect to it via `bash` and then run `bundle install`, before closing the container and restarting it.
 
 Hyku Addons docker setup has a Runner in development that allows you to run commands without the need for the main `web` container to be running, or worry about the process being killed part way though.
 
@@ -70,7 +62,7 @@ Or if you wanted to run a long running rake task, then you could do the followin
 docker-compose run --rm runner rails hyku_addons:long_running_task
 ```
 
-##### Bash alias
+### Bash alias
 
 To shorten the long command you could add the following to your `~/.bashrc`:
 
@@ -84,7 +76,7 @@ Now you can use the Runner to run the specs with the following shortened syntax:
 dcr rspec
 ```
 
-##### Fish function
+### Fish function
 
 If you use Fish shell, you can add the following to your `~/.config/fish/config.fish`:
 
@@ -92,4 +84,24 @@ If you use Fish shell, you can add the following to your `~/.config/fish/config.
 function dcr
 	docker-compose run --rm runner $argv
 end
+```
+
+## Possible issues
+
+If you see an error where by Zookeeper cannot be installed via Bundler, the following should work:
+
+```
+CFLAGS=-Wno-error=format-overflow gem install zookeeper -v '1.4.11' --source 'https://rubygems.org/'
+```
+
+If you get the following Postgres error "Could not create Makefile due to some reason, probably lack of necessary libraries and/or headers", you may need to install Postgres, which on Ubuntu/Debian linux can be done with the following:
+
+```
+sudo apt install postgresql-server-dev-all
+```
+
+You can then install Postgress natively:
+
+```
+gem install pg -v '1.2.3' --source 'https://rubygems.org/'
 ```
