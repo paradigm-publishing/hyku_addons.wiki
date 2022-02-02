@@ -86,6 +86,14 @@ function dcr
 end
 ```
 
+## Development Environments
+
+If you are a using some kind of development tool, Vim, VS Code etc, because of the dependency on an older version of Rubocop, you will need to use an older version of the Ruby Language Server Solargraph:
+
+```bash
+gem install solargraph -v 0.39.17
+```
+
 ## Possible issues
 
 If you see an error where by Zookeeper cannot be installed via Bundler, the following should work:
