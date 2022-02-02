@@ -1,3 +1,1 @@
-This Wiki is a work in progress. The aim of which is to document useful tips/tricks and functions inside of Hyku Addons, Hyku and Hyrax.
-
-[Querying for all Works](https://github.com/ubiquitypress/hyku_addons/wiki/Query-for-all-works)
+This Wiki is a work in progress, but best efforts have been made to write useful Wiki articles to help newer developers in a number of areas. 
