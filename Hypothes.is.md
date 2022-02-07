@@ -3,7 +3,7 @@ This repo adds the ability to read and annotate public PDFs using [hypothes.is](
 # Security
 
 # Updating
-Out of the box Hypothes.is will load any PDF given to it via a url parameter. In order to add a second layer of security Hypothes.is's scripts were edited to prevent this.  The script now reads the id of a file and creates a url within hyrax only.  See [code](https://github.com/ubiquitypress/hyku_addons/blob/a82bf392fe6a90315670ea76a6d87afb1db17e7b/app/assets/javascripts/hyku_addons/pdf_viewer/web/viewer.js.erb#L1277) here at line 1277:
+Out of the box Hypothes.is will load any PDF given to it via a url parameter. In order to add a second layer of security the scripts were edited to prevent this.  The script now reads the id of a file and creates a url within hyrax only.  See [code](https://github.com/ubiquitypress/hyku_addons/blob/a82bf392fe6a90315670ea76a6d87afb1db17e7b/app/assets/javascripts/hyku_addons/pdf_viewer/web/viewer.js.erb#L1277) here at line 1277:
 ```
 parameters = Object.create(null);
 
