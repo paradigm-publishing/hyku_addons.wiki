@@ -113,3 +113,14 @@ You can then install Postgress natively:
 ```
 gem install pg -v '1.2.3' --source 'https://rubygems.org/'
 ```
+
+# Sidekiq
+The easiest way to ensure sidekiq is working for your local tenant is to add queues to the sidekiq.yml in the internal_test_hyku.  For a tenant called `demo` add the following lines to the yaml:
+```
+:queues:
+  - default
+  - import
+  - export
+  - demo_import_import
+  - demo_import_default
+```
