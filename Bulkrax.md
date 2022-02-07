@@ -23,8 +23,9 @@ with the `split: '\|'` options.  Also note that the escaping behaviour for this 
 The create action at `Bulkrax::ImportersController` initializes the `Bulkrax::Importer` and its parser options and
 sets up the attachment file we use to parse the import entries in the case of CSV entries -which is always our case-.
 After successfully saving the importer in the DB, Bulkrax delegates into a `Bulkrax::ImporterJob` to do the import itself.
-This job basically calls the `HykuAddons::CsvParser` `create_collection` and `create_works` which first create a `HykuAddons::CsvEntry`
+This job calls the `HykuAddons::CsvParser` `create_collection` and `create_works` which first create a `HykuAddons::CsvEntry`
 for every work and collection found on the CSV file and then launch a children `ImportWorkJob` or `ImportCollectionJob` job for each entry.
+In Bulkrax v0.1 it is not possible to import a collection's title, but since title is a required field on collections, the importer must choose a default.  Bulkrax sets this to be the collection's id. `HykuAddons::CollectionBehavior` overrides this by allowing the import of collection titles.  If no title is set, this defaults to `"New collection #{i + 1}"` where `i` is the current index of the list of collections the importer has found.  In Bulkrax has depreciated the name `collection` in favour of `parent` and version 3 only supports the latter.  When the gem is moved forwards to this version, please ensure this code continues to work: https://github.com/ubiquitypress/hyku_addons/blob/5c3337408eada1fa170d03692135706ce6fa8106/app/parsers/concerns/hyku_addons/collection_behavior.rb#L75
 
 The `ImportWorkJob` loads the `Bulkrax::Entry`, which will automatically be casted to whatever subclass we use on the imports
 which is `HykuAddons::CsvEntry` for us using Rails' single table inheritance.
