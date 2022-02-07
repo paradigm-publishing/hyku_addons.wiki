@@ -29,4 +29,4 @@ if (typeof file === "string") {
 apiParameters = _app_options.AppOptions.getAll(_app_options.OptionKind.API);
 ```
  
-If hypothes.is update their scripts and you wish to update them in this repo, the above change will need to be made.
+If hypothes.is update their scripts and you wish to update them in this repo, the above change or equivalent will need to be made to the new script.
