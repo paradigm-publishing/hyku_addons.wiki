@@ -14,9 +14,9 @@ the `hyku_addons.bulkrax_overrides` part of the `engine.rb` file.
 Three important aspects here to consider:
 * Bulkrax needs a `system_identifier` field to know how to reference the identifiers of the imported and exported works.
 We use `source_identifier` for that, so make sure the imported CVS files always have one.
-* Bulkrax needs to kow how to map the CSV data fields to work metadata. All the fields that can potentially have Arrays need
+* Bulkrax needs to know how to map the CSV data fields to work metadata. All the fields that can potentially have Arrays need
 an entry in the field mappings. We use the pipe `|` character to separate the multiple values in the CSV file, which is configured
-with the `split: '\|'` options.
+with the `split: '\|'` options.  Also note that the escaping behaviour for this split string is somewhat mind-bending and after much investigation the team has decided that `'\|'` is definitely the best option.
 * We define a custom Parser that adds a lot of custom behaviour at `app/parsers/hyku_addons/csv_parser.rb`. Details on this at [ParserCustomisation]
 
 ## Importers
@@ -90,6 +90,7 @@ settings page and the workers have active pods on the Kubernetes platform.
 + Click on import
 + See the errors possibly listed
 + Click to see stack trace
++ View jobs in sidekiq
 
 ## In the console
 
@@ -99,4 +100,13 @@ To rerun inside of console:
 e = Bulkrax::Entry.find(ID_FROM_DASHBOARD_JOB)
 e.build
 ```
+
+# Testing
+There are 3 feature specs which test the behaviour of Bulkrax:
+-'/spec/features/bulkrax_import_spec.rb'
+-'/spec/features/bulkrax_export_spec.rb'
+-'/spec/features/bulkrax_dynamic_import_spec.rb'
+
+The first uses fixtures to test the importer.  This tests that some basic fields are populated, files are imported with the correct visibility, collections are imported, DOIs are minted.  The export tests that basic fields can be exported, that works can be imported that have been exported (round-tripping), that files are correctly exported and zipped.
+The last test uses the schema to build a CSV of faked data which tests all fields for a schema work types.  When a WorkType is migrated to use a schema, it should be added to this test.  In 'spec/support/bulkrax/csv_writer_helper.rb' you will find methods which use schema driven work's field_configs to build CSV headers and data.  As there is little validation, data is either date, singular text values, multiple text values, textareas, or values of a particular authority.  Note that dates can be in full, or just years, or months within a particular year. 'spec/support/bulkrax/csv_reader_helper.rb' uses the faked data in the CSV file to build expectations about the state of the works Bulkrax should have created.
 
