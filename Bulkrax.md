@@ -103,9 +103,9 @@ e.build
 
 # Testing
 There are 3 feature specs which test the behaviour of Bulkrax:
--'/spec/features/bulkrax_import_spec.rb'
--'/spec/features/bulkrax_export_spec.rb'
--'/spec/features/bulkrax_dynamic_import_spec.rb'
+- '/spec/features/bulkrax_import_spec.rb'
+- '/spec/features/bulkrax_export_spec.rb'
+- '/spec/features/bulkrax_dynamic_import_spec.rb'
 
 The first uses fixtures to test the importer.  This tests that some basic fields are populated, files are imported with the correct visibility, collections are imported, DOIs are minted.  The export tests that basic fields can be exported, that works can be imported that have been exported (round-tripping), that files are correctly exported and zipped.
 The last test uses the schema to build a CSV of faked data which tests all fields for a schema work types.  When a WorkType is migrated to use a schema, it should be added to this test.  In 'spec/support/bulkrax/csv_writer_helper.rb' you will find methods which use schema driven work's field_configs to build CSV headers and data.  As there is little validation, data is either date, singular text values, multiple text values, textareas, or values of a particular authority.  Note that dates can be in full, or just years, or months within a particular year. 'spec/support/bulkrax/csv_reader_helper.rb' uses the faked data in the CSV file to build expectations about the state of the works Bulkrax should have created.
