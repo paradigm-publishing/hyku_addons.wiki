@@ -1,4 +1,4 @@
-
+Hyku Addons uses Sidekiq to process a variety of background jobs.  When new customers are first bulk importing their works it is usual practice to switch on the Import Mode feature.  This uses two different queues to run imports and the jobs they spawn, viz "<<tenant_name>>_import_<<queue_name>>".  For example, when Import Mode is turned on and an import is run the jobs which create collections and save works will be run on <<tenant_name>>_import_import.  If the CSV file includes the doi_status_when_public column, when the works are saved a job will be enqueued on <<tenant_name>>_import_default to mint DOIs.  
 
 
 # Local Development
