@@ -10,6 +10,7 @@ The easiest way to ensure sidekiq is working for your local tenant is to add que
   - export
   - demo_import_import
   - demo_import_default
+```
 
 # Web Interface
 You can monitor workers and jobs from the Sidekiq Web Interface.  Click here to access this on AH: 
