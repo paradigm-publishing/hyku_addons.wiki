@@ -26,4 +26,3 @@ Note that this is only available to logged in admin users.  This is configured i
 
 # Deployment
 Workers are not updated and restarted as part of the deployment process.  This will need to be done manually.  Please see this part of the wiki for details: [Tenant Import Works](https://github.com/ubiquitypress/hyku_addons/wiki/Google-Cloud:-Deploying-via-Helm#tenant-import-works)
-```
