@@ -16,7 +16,7 @@ apiParameters = _app_options.AppOptions.getAll(_app_options.OptionKind.API);
 ```
 The download_id is generated in the actions list (see [code](https://github.com/ubiquitypress/hyku_addons/blob/2bd8aec73d93ad5fbca8c10c1e588c3da0bfe5f4/app/views/hyrax/file_sets/_actions_list.html.erb#L48) here):
 ```
-download_id = hyrax.download_url(file_set.id).split("/")&.last&.split("?")&.first
+hyrax.download_url(file_set.id).split("/")&.last&.split("?")&.first
 ```
 Previous code:
 ```
