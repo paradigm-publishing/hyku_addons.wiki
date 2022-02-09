@@ -6,13 +6,17 @@ Annotation is only possible for public PDF files.  It is therefore necessary to 
 
 
 # Updating
-Out of the box Hypothes.is will load any PDF given to it via a url parameter. In order to add a second layer of security the scripts were edited to prevent this.  The script now reads the id of a file and creates a url within hyrax only.  See [code](https://github.com/ubiquitypress/hyku_addons/blob/a82bf392fe6a90315670ea76a6d87afb1db17e7b/app/assets/javascripts/hyku_addons/pdf_viewer/web/viewer.js.erb#L1277) here at line 1277:
+Out of the box Hypothes.is will load any PDF given to it via a url parameter. In order to add a second layer of security the scripts were edited to prevent this.  The script now uses the id in the hyrax download_url for a file_set and creates a url within hyrax only.  See [code](https://github.com/ubiquitypress/hyku_addons/blob/a82bf392fe6a90315670ea76a6d87afb1db17e7b/app/assets/javascripts/hyku_addons/pdf_viewer/web/viewer.js.erb#L1277) here at line 1277:
 ```
 parameters = Object.create(null);
 
 const download_id = location.pathname.split('/')[2]
 parameters.url = "/downloads/" + download_id
 apiParameters = _app_options.AppOptions.getAll(_app_options.OptionKind.API);
+```
+The download_id is generated in the actions list (see [code](https://github.com/ubiquitypress/hyku_addons/blob/2bd8aec73d93ad5fbca8c10c1e588c3da0bfe5f4/app/views/hyrax/file_sets/_actions_list.html.erb#L48) here):
+```
+download_id = hyrax.download_url(file_set.id).split("/")&.last&.split("?")&.first
 ```
 Previous code:
 ```
