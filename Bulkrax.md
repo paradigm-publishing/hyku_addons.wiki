@@ -24,11 +24,10 @@ with the `split: '\|'` options.  Also note that the escaping behaviour for this 
 It is also possible to exclude fields from the import and export process, which is done by setting `field_name => { exclude: true }`.
 
 ## Importers
-The create action at `Bulkrax::ImportersController` initializes the `Bulkrax::Importer` and its parser options and
-sets up the attachment file we use to parse the import entries in the case of CSV entries -which is always our case-.
-After successfully saving the importer in the DB, Bulkrax delegates into a `Bulkrax::ImporterJob` to do the import itself.
-This job calls the `HykuAddons::CsvParser` `create_collection` and `create_works` which first create a `HykuAddons::CsvEntry`
-for every work and collection found on the CSV file and then launch a children `ImportWorkJob` or `ImportCollectionJob` job for each entry.
+The create action at `Bulkrax::ImportersController` initializes the `Bulkrax::Importer` class with its parser options and
+sets up the attachment file we use to parse the import entries.
+After successfully saving the importer in the DB, Bulkrax delegates to the `Bulkrax::ImporterJob` to perform the import.
+This job calls the methods `create_collection` and `create_works` from `HykuAddons::CsvParser`, which first create a `HykuAddons::CsvEntry` for every work and collection found on the CSV file and then launch a child job for each item (either `ImportWorkJob` or `ImportCollectionJob` depending on the item's type).
 In Bulkrax v0.1 it is not possible to import a collection's title, but since title is a required field on collections, the importer must choose a default.  Bulkrax sets this to be the collection's id. `HykuAddons::CollectionBehavior` overrides this by allowing the import of collection titles.  If no title is set, this defaults to `"New collection #{i + 1}"` where `i` is the current index of the list of collections the importer has found.  In Bulkrax has depreciated the name `collection` in favour of `parent` and version 3 only supports the latter.  See [CollectionBehavior](https://github.com/ubiquitypress/hyku_addons/blob/5c3337408eada1fa170d03692135706ce6fa8106/app/parsers/concerns/hyku_addons/collection_behavior.rb#L75) for more details.
 
 The `ImportWorkJob` loads the `Bulkrax::Entry`, which will automatically be casted to whatever subclass we use on the imports
