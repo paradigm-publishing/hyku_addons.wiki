@@ -16,11 +16,12 @@ Bulkrax uses a metadata mapping file that defines how the work is imported and e
 the `hyku_addons.bulkrax_overrides` part of the `engine.rb` file.
 Three important aspects here to consider:
 * Bulkrax needs a `system_identifier` field to know how to reference the identifiers of the imported and exported works.
-We use `source_identifier` for that, so make sure the imported CVS files always have one.
+We use `source_identifier` for that, so make sure the imported CSV files always have one.
 * Bulkrax needs to know how to map the CSV data fields to work metadata. All the fields that can potentially have Arrays need
 an entry in the field mappings. We use the pipe `|` character to separate the multiple values in the CSV file, which is configured
 with the `split: '\|'` options.  Also note that the escaping behaviour for this split string is somewhat mind-bending and after much investigation the team has decided that `'\|'` is definitely the best option.
 * We define a custom Parser that adds a lot of custom behaviour at `app/parsers/hyku_addons/csv_parser.rb`. Details on this at [ParserCustomisation]
+It is also possible to exclude fields from the import and export process, which is done by setting `field_name => { exclude: true }`.
 
 ## Importers
 The create action at `Bulkrax::ImportersController` initializes the `Bulkrax::Importer` and its parser options and
