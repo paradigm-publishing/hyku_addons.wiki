@@ -1,5 +1,8 @@
 # How Bulkrax works
 
+[Bulkrax](https://github.com/samvera-labs/bulkrax/) is a tool developed by Samvera Labs which deals with importing metadata from CSV, XML or other sources.  For more detailed documentation see the project's [wiki](https://github.com/samvera-labs/bulkrax/wiki).
+
+
 ## Data model:
 
 Bulkrax `Importer`s and `Exporter`s are the models that are listed in the importers and exports pages. They can have many `Entries`,
