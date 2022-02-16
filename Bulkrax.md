@@ -74,6 +74,9 @@ method to store it in the format the user selected (CSV, XML, etc) and zip it.
 - Customize the `create_collections` behavior to create not only collections but admin sets too. The `collection_totals`
   method is customised to include the total of admin sets too.
 
+## Collection customisation
+TG TODO
+
 # Things to consider
 The importers need to be run in Import Mode because we store the files
 in a Google cloud folder that we create for every tenant and are only available to the workers specific to the tenants.
