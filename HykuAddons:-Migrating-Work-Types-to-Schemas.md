@@ -1,5 +1,7 @@
 For an example PR illustrating how to add a field to an existing work type, [See here](https://github.com/ubiquitypress/hyku_addons/commit/370286467fa6d7531c4fb1082175e5819300dc64)
 
+## Example PR
+
 For an example PR illustrating how to migrate a work type from the legacy configuration to the schema YAML, [See here](https://github.com/ubiquitypress/hyku_addons/pull/660)
 
 Below are the steps to migrate an existing work to the Schema YAML.
