@@ -176,34 +176,6 @@ kubectl describe deployments demo-import-workers | grep Image
 
 Please note: this will also upgrade the frontend codebase, so you should confirm that this is ok with Rees before proceeding.
 
-## Rolling back
-
-Get a list of builds from the helm chart: 
-
-```
-helm history hyku 
-```
-
-Find the build you want to rollback to: 
-
-```
-REVISION        UPDATED                         STATUS          CHART           APP VERSION     DESCRIPTION
-29              Thu Apr  8 18:27:11 2021        superseded      hyku-4.0.1      2.1.0-193       Upgrade complete
-30              Sat Apr 10 12:50:13 2021        superseded      hyku-4.0.1      2.1.0-194       Upgrade complete
-31              Mon Apr 12 15:50:43 2021        superseded      hyku-4.0.1      2.1.0-194       Upgrade complete
-32              Tue Apr 13 17:27:32 2021        superseded      hyku-4.0.1      2.1.0-195       Upgrade complete
-33              Thu Apr 15 12:31:44 2021        superseded      hyku-4.0.1      2.1.0-200       Upgrade complete
-```
-
-Then use the following: 
-
-```
-# helm rollback [release_name] [revision]
-
-# For example
-helm rollback hyku 32
-```
-
 # Helm Notes
 
 You can use `helm get notes hyku` to get the default super admin password for the cluster you are connected to. 
