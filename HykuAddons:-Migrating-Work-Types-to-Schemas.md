@@ -1,5 +1,7 @@
 For an example PR illustrating how to add a field to an existing work type, [See here](https://github.com/ubiquitypress/hyku_addons/commit/370286467fa6d7531c4fb1082175e5819300dc64)
 
+For an example PR illustrating how to migrate a work type from the legacy configuration to the schema YAML, [See here](https://github.com/ubiquitypress/hyku_addons/pull/660)
+
 Below are the steps to migrate an existing work to the Schema YAML.
 
 ## Step 1
@@ -38,6 +40,7 @@ class AnschutzWork < ActiveFedora::Base
 
   include HykuAddons::Schema::WorkBase
   include Hyrax::Schema(:anschutz_work)
+  include ::Hyrax::BasicMetadata
 
   self.indexer = AnschutzWorkIndexer
   
@@ -92,3 +95,10 @@ Reload your development environment and make sure everything is loading correctl
 
 Testing. 
 
+## Issues you may run into
+
+The `license` and `rights_statement` fields need to be set as multiple, or they will be cast as multiple in the [Model Actor](https://github.com/samvera/hyrax/blob/main/app/actors/hyrax/actors/base_actor.rb#L93).
+
+### Controlled Properties
+
+`undefined method `controlled_properties' for #YourModel` means you have forgotten to include the `include ::Hyrax::BasicMetadata` concern inside your Work Type model class.
