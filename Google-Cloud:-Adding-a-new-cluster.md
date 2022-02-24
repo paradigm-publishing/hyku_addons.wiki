@@ -1,3 +1,5 @@
+_Please Note: This is a UbiquityPress focused Wiki entry and does not apply to the Open Source Hyku Addons project_
+
 # Adding a new cluster
 
 ## Authorising
