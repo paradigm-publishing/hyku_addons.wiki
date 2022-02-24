@@ -10,4 +10,4 @@ You can then run the following:
 bumpversion build; git push origin master --tags
 ```
 
-This will increment the release count, create a new Git tag and push that to the repository. An after action hook inside of Gitlab will then start to build a new version of the application images, which can be deployed via the the [HykuAddons Deployment Guide](https://github.com/ubiquitypress/hyku_addons/wiki/Google-Cloud:-Deploying-via-Helm)
+This will increment the release count, create a new Git tag and push that to the repository. An after action hook inside of Gitlab will then start to build a new version of the application images, which can be deployed via the the [HykuAddons Deployment Guide](https://github.com/ubiquitypress/hyku_addons/wiki/Google-Cloud:-Deploying-via-Helm).
