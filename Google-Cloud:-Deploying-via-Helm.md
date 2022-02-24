@@ -1,4 +1,8 @@
+_Please Note: This is a UbiquityPress focused Wiki entry and does not apply to the Open Source Hyku Addons project_
+
 # Deploying via Helm
+
+To build a new version of the application please refer to the [HykuAddons: Building a new release for deployment](https://github.com/ubiquitypress/hyku_addons/wiki/HykuAddons:-Building-a-new-release-for-deployment) article. 
 
 ## TL;DR
 
