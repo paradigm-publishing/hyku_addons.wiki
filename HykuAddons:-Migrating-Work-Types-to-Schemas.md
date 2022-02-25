@@ -1,10 +1,6 @@
-For an example PR illustrating how to add a field to an existing work type, [See here](https://github.com/ubiquitypress/hyku_addons/commit/370286467fa6d7531c4fb1082175e5819300dc64)
-
-## Example PR
+Below are the steps to migrate an existing work to the Schema YAML.
 
 For an example PR illustrating how to migrate a work type from the legacy configuration to the schema YAML, [See here](https://github.com/ubiquitypress/hyku_addons/pull/660)
-
-Below are the steps to migrate an existing work to the Schema YAML.
 
 ## Step 1
 
@@ -30,19 +26,18 @@ Examples of common and more complicated field definitions can also be found here
 Convert the existing Work/Form/Indexer/Presenter classes to use the correct Schema Concerns, as illustrated here: 
 https://github.com/ubiquitypress/hyku_addons/wiki/HykuAddons:-Creating-new-work-types#adding-the-required-concerns
 
-You will have to leave the `Hyrax::DOI` modules, but replace the `HykuAddons` concerns with the new `HykuAddons::Schema` versions. If you are unsure, consult one of the already converted modules, Uva or UbiquityWorkTemplate. 
+You will have to replace the `HykuAddons` concerns with the new `HykuAddons::Schema` versions. If you are unsure, consult one of the already converted modules, UvaWork or UbiquityTemplateWork. 
 
 For the work model, it should look similar to this - `app/models/anschutz_work.rb`: 
 
 ```ruby
 class AnschutzWork < ActiveFedora::Base
-  include ::Hyrax::WorkBehavior
-  include Hyrax::DOI::DOIBehavior
+  include Hyrax::WorkBehavior
   include Hyrax::DOI::DataCiteDOIBehavior
 
   include HykuAddons::Schema::WorkBase
   include Hyrax::Schema(:anschutz_work)
-  include ::Hyrax::BasicMetadata
+  include Hyrax::BasicMetadata
 
   self.indexer = AnschutzWorkIndexer
   
@@ -55,7 +50,6 @@ The form - `app/form/hyrax/anschutz_work_form.rb`
 ```ruby
 module Hyrax
   class AnschutzWorkForm < Hyrax::Forms::WorkForm
-    include Hyrax::DOI::DOIFormBehavior
     include Hyrax::DOI::DataCiteDOIFormBehavior
 
     include ::HykuAddons::Schema::WorkForm
@@ -87,6 +81,15 @@ class AnschutzWorkIndexer < Hyrax::WorkIndexer
   include Hyrax::IndexesLinkedMetadata
 end
 ```
+
+Please note, since the `doi` field was added to the form fields, and removed from its own tab, it should be added to the schema. This means that the `Hyrax::DOI` concerns for the Work and Form are not required. 
+
+```ruby
+# Neither of these two concerns should be added
+include Hyrax::DOI::DOIBehavior
+include Hyrax::DOI::DOIFormBehavior
+```
+
 ## Step 4
 
 Change the "locale" in the properior (super-admin) account settings to ensure you are seeing exactly what the production tenant is supposed to look like.
@@ -95,12 +98,71 @@ Reload your development environment and make sure everything is loading correctl
 
 ## Step 5
 
-Testing. 
+Previously testing the forms was not a priority, partly because testing an entire form is incredibly slow and complicated. Substantial work has been completed to make automating the process as simple as possible. 
+
+Inside of `spec/support/fill_in_fields.rb` you will find an array of form field helper methods to allow you to add a single line and add input to a properly structured schema field. For example: 
+
+```ruby
+fill_in_cloneable(:creator, creator)
+fill_in_text_field(:advisor, advisor)
+fill_in_multiple_text_fields(:publisher, publisher)
+fill_in_select(:repository_space, repository_space_options["label"])
+```
+
+Other helper methods which maybe of use if you are debugging the specs are: 
+
+```ruby
+# Take a ScreenShot of the page
+ss
+
+# Scroll up (with plus numbers) and down (with negative numbers)
+scroll(1000)
+scroll(-1000)
+```
+
+Inside of `spec/support/work_form_helpers.rb` you will find a series of more generic helpers that can add files, check the agreement and submit the form. 
+
+If you check inside of `spec/features/ubiquity_template_work_form_spec.rb` you will find a nearly (depending on if it has been maintained) complete collection of fields. You can therefore duplicate this file, update the `let(:work_type) { "ubiquity_template_work" }` variable to your work type name and remove any unwanted fields. 
+
+This is an example of filling out a "multiple text" field - leaving out the setup for brevity: 
+
+```ruby
+# Set the values
+let(:alt_title) { ["Alt Title 1", "Alt Title 2"] }
+
+# Fill in the field
+fill_in_multiple_text_fields(:alt_title, alt_title)
+
+# The expectations
+alt_title.each { |alt| expect(page).to have_content(alt) }
+expect(work.alt_title).to eq(alt_title)
+```
+
+Other examples you can use are `spec/features/uva_work_form_spec.rb` and `spec/features/anschutz_work_form_spec.rb`.
 
 ## Issues you may run into
+
+### Finding the fields Solr Name
+
+If you wish to check the name of the field inside of Solr, you can use: 
+
+```ruby
+# ::SolrDocument.solr_name("your_field")
+
+::SolrDocument.solr_name("title")
+=> "title_tesim"
+```
+
+### Hyrax fields
 
 The `license` and `rights_statement` fields need to be set as multiple, or they will be cast as multiple in the [Model Actor](https://github.com/samvera/hyrax/blob/main/app/actors/hyrax/actors/base_actor.rb#L93).
 
 ### Controlled Properties
 
-`undefined method `controlled_properties' for #YourModel` means you have forgotten to include the `include ::Hyrax::BasicMetadata` concern inside your Work Type model class.
+If you receive the following error: 
+
+```
+undefined method `controlled_properties' for #YourModel
+```
+
+You have forgotten to include the `Hyrax::BasicMetadata` concern inside your Work Type model class.
