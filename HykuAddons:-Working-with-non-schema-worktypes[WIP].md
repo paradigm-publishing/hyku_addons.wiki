@@ -20,5 +20,5 @@ All of the services follow the exact same format and are found in [this folder](
 6. **Create a view partial for the new fields**  
 The view partials are found [here](https://github.com/ubiquitypress/hyku_addons/tree/main/app/views/records/edit_fields)
 
-7. **Add field to work API**
+7. **Add field to work API**  
 Add the field the the [work api](https://github.com/ubiquitypress/hyku_addons/blob/main/app/views/hyku/api/v1/work/_work.json.jbuilder)
