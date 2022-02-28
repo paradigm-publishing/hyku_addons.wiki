@@ -1,15 +1,15 @@
 ## Adding a new field to a non schema worktype
 Below are the steps for adding a new field to an existing non schema worktype. Please refer to [this pull request](https://github.com/ubiquitypress/hyku_addons/commit/370286467fa6d7531c4fb1082175e5819300dc64) which is an example of adding the field `repository_space` to the Anschutz worktype, links 
 
-1. ### Find appropriate RDF predicate
+1. **Find appropriate RDF predicate**  
 Using the list of RDF vocabs [here](https://github.com/ruby-rdf/rdf-vocab#vocabularies) find a predicate that matches the data that you are creating a field for. Make sure that the predicate is not one that is already in use for another field as this will cause the data to save over the old field. 
 
-2. ### Add the new field to the model 
+2. **Add the new field to the model**  
 Find the model of the worktype you are adding the field to, in the above example it is [Anschutz Work model](https://github.com/ubiquitypress/hyku_addons/blob/main/app/models/anschutz_work.rb)
 
-3. ### Add the new field to the work form
+3. **Add the new field to the work form**  
 Find the [work form](https://github.com/ubiquitypress/hyku_addons/blob/main/app/forms/hyrax) for the worktype you are adding the field too. Add the name of the field in the `add_terms` array of the form. Place it in the position you want it to appear on the form as the order of this array determines the order of the fields on the form. Add the field to the list of permitted params and if you want it to be required also add it into the `required_fields` array. If the field needs to be above the "Additional fields" section of the deposit form, add the field to the array in the `primary_terms` method
 
-4. ### Add the field to work_form, solr_document, and API 
+4. **Add the field to work_form, solr_document, and API**  
 For the field to appear on the form, it needs to be added to the `avalible_terms` array in the [work_form file](https://github.com/ubiquitypress/hyku_addons/blob/main/app/forms/concerns/hyku_addons/work_form.rb)
 The field also need to be added to the [solr_document_behavior](https://github.com/ubiquitypress/hyku_addons/blob/main/app/models/concerns/hyku_addons/solr_document_behavior.rb) and to the [work_api](https://github.com/ubiquitypress/hyku_addons/blob/main/app/views/hyku/api/v1/work/_work.json.jbuilder) for the information to be avalible on the frontend.
