@@ -7,9 +7,15 @@ Using the list of RDF vocabs [here](https://github.com/ruby-rdf/rdf-vocab#vocabu
 2. **Add the new field to the model**  
 Find the model of the worktype you are adding the field to, in the above example it is [Anschutz Work model](https://github.com/ubiquitypress/hyku_addons/blob/main/app/models/anschutz_work.rb)
 
-3. **Add the new field to the work form**  
+3. **Add the new field to the work types work form**  
 Find the [work form](https://github.com/ubiquitypress/hyku_addons/blob/main/app/forms/hyrax) for the worktype you are adding the field too. Add the name of the field in the `add_terms` array of the form. Place it in the position you want it to appear on the form as the order of this array determines the order of the fields on the form. Add the field to the list of permitted params and if you want it to be required also add it into the `required_fields` array. If the field needs to be above the "Additional fields" section of the deposit form, add the field to the array in the `primary_terms` method
 
-4. **Add the field to work_form, solr_document, and API**  
-For the field to appear on the form, it needs to be added to the `avalible_terms` array in the [work_form file](https://github.com/ubiquitypress/hyku_addons/blob/main/app/forms/concerns/hyku_addons/work_form.rb)
-The field also need to be added to the [solr_document_behavior](https://github.com/ubiquitypress/hyku_addons/blob/main/app/models/concerns/hyku_addons/solr_document_behavior.rb) and to the [work_api](https://github.com/ubiquitypress/hyku_addons/blob/main/app/views/hyku/api/v1/work/_work.json.jbuilder) for the information to be avalible on the frontend.
+4. **Add the field to general work_form, solr_document, and API**  
+For the field to appear on the worktypes deposit form, it needs to be added to the `avalible_terms` array in the [work_form file](https://github.com/ubiquitypress/hyku_addons/blob/main/app/forms/concerns/hyku_addons/work_form.rb) which is included in all worktype specific forms.
+The field also need to be added to the [solr_document_behavior](https://github.com/ubiquitypress/hyku_addons/blob/main/app/models/concerns/hyku_addons/solr_document_behavior.rb).
+
+5. **If the field is a drop down field, add a service and authority**  
+All of the services follow the exact same format and are found in [this folder](https://github.com/ubiquitypress/hyku_addons/tree/main/app/services/hyku_addons). To populate the drop down, add an authority in the [authorities folder](https://github.com/ubiquitypress/hyku_addons/tree/main/config/authorities). The file should follow the naming convention `field_name-TENANTNAME` or `field_name-WORK_TYPE`. You will need to run the Hyku Addons installer again for the new authority to be registered.
+
+6. **Create a view partial for the new fields**  
+The view partials are found [here](https://github.com/ubiquitypress/hyku_addons/tree/main/app/views/records/edit_fields)
