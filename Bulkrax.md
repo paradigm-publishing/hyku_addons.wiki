@@ -89,9 +89,28 @@ settings page and the workers have active pods on the Kubernetes platform.
 - Importers appears not to be running or progressing: Import mode is off and/or the tenant import workers are not there or they have no pods assigned.
 - Some of the imported items show a `FileNotFound` error. This normally means the Google Cloud folder is not correctly mounted.
 
-# Debugging Process
+# Debugging
 
-## Login to Dashboard
+If you see the following error on your work fields it could mean that the field has not been added to the `Bulkrax.field_map` method which is found inside `config/initializers/bulkrax.rb`
+
+```ruby 
+    1.4) Failure/Error: expect(expectation[:actual]).to eq(expectation[:test]), error_message
+
+            expected place_of_publication to equal ["place_of_publication-0", "place_of_publication-1", "place_of_publication-2"] but got #<ActiveTriples::Relation:0x00005643c816cc88>
+            Diff:
+            @@ -1 +1 @@
+            -["place_of_publication-0", "place_of_publication-1", "place_of_publication-2"]
+            +["place_of_publication-0|place_of_publication-1|place_of_publication-2"]
+
+          # ./spec/features/bulkrax_dynamic_import_spec.rb:77:in `block (6 levels) in <top (required)>'
+          # ./spec/features/bulkrax_dynamic_import_spec.rb:75:in `each'
+          # ./spec/features/bulkrax_dynamic_import_spec.rb:75:in `block (5 levels) in <top (required)>'
+          # ./spec/features/bulkrax_dynamic_import_spec.rb:71:in `block (4 levels) in <top (required)>'
+```
+
+## Debugging Process
+
+### Login to Dashboard
 
 + Go to Importers
 + Click on import
@@ -99,7 +118,7 @@ settings page and the workers have active pods on the Kubernetes platform.
 + Click to see stack trace
 + View jobs in sidekiq
 
-## In the console
+### In the console
 
 To rerun inside of console:
 
