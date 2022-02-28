@@ -10,7 +10,7 @@ Find the model of the worktype you are adding the field to, in the above example
 3. **Add the new field to the work types work form**  
 Find the [work form](https://github.com/ubiquitypress/hyku_addons/blob/main/app/forms/hyrax) for the worktype you are adding the field too. Add the name of the field in the `add_terms` array of the form. Place it in the position you want it to appear on the form as the order of this array determines the order of the fields on the form. Add the field to the list of permitted params and if you want it to be required also add it into the `required_fields` array. If the field needs to be above the "Additional fields" section of the deposit form, add the field to the array in the `primary_terms` method
 
-4. **Add the field to general work_form, solr_document, and API**  
+4. **Add the field to general work_form and solr_document**  
 For the field to appear on the worktypes deposit form, it needs to be added to the `avalible_terms` array in the [work_form file](https://github.com/ubiquitypress/hyku_addons/blob/main/app/forms/concerns/hyku_addons/work_form.rb) which is included in all worktype specific forms.
 The field also need to be added to the [solr_document_behavior](https://github.com/ubiquitypress/hyku_addons/blob/main/app/models/concerns/hyku_addons/solr_document_behavior.rb).
 
@@ -19,3 +19,6 @@ All of the services follow the exact same format and are found in [this folder](
 
 6. **Create a view partial for the new fields**  
 The view partials are found [here](https://github.com/ubiquitypress/hyku_addons/tree/main/app/views/records/edit_fields)
+
+7. **Add field to work API**
+Add the field the the [work api](https://github.com/ubiquitypress/hyku_addons/blob/main/app/views/hyku/api/v1/work/_work.json.jbuilder)
