@@ -1,24 +1,40 @@
 _In progress - super rough notes taken from Tom_
 
-for each tenant, 6 queues: 
-default
-import
-export
-<tenant>_import_default
-<tenant>_import_import
-<tenant>_import_export
+# Import Mode
 
-HykuAddons::ImportMode module is our overrides included in ActiveJob::Base
+This article is based around the following [Draft Pull Request](https://github.com/ubiquitypress/hyku_addons/pull/671) that was started by Tom Giles and transcribed from a conversation where Tom explained the work he had completed and issues that had arisen.
 
-Portable objects ar found in different ways depending on where they are called from. 
+## Introduction
 
-Engine.rb has a list of included modules brought into Jobs.
+The principle was initially to reduce the load on the web nodes by moving allowing customer onboarding imports to be moved to separate worker queues. However, because of the way the Bulkrax Gem is structured and relies on `perform_now` in some circumstances, this didn't resolve many issues and lead to downtime. 
 
-4 different strategies to find portable object: 
-BulkraxEntryBehavior - find bulkrax entry from first argument
-PortableActiveFedoraBehavior - use AF entry to find source identifier and use to find bulkrax entry
-PortableBulkraxImporterBehavior - defines portable object as the source/subject of a job - works, collections, bulkrax importer before works/collections discovered.
-PortableGenericBehavior - either object passed directly and it either has a source identifier or an ID 
+Otherwise issues involve the customers needing to toggle the feature flipper on and back off again afterwards, which was frequently the cause of issues around lost jobs and failure to perform basic admin tasks.   
+
+## Queues
+
+By default 6 queues are creator for each account: 
+
+- default
+- import
+- export
+- `<tenant>_import_default`
+- `<tenant>_import_import`
+- `<tenant>_import_export`
+
+## Overrides 
+
+HykuAddons contain an override called `HykuAddons::ImportMode`, which is injected into `ActiveJob::Base` inside the Engine. By default this checked if the Flipflop have been enabled and if so, switches the queue name. The main problem with this is that the user must manually enable and disable the process or it will add normal jobs to the wrong queue, then when it is switched back, they will not be executed.  
+
+The PR tries a different approach where by the number of entries is used in order to check whether it is necessary to toggle the queue names.
+
+## Approach
+
+The HykuAddons engine.rb has a list of modules which are injected into different jobs. These modules make up four strategies to find what we are referring to as "portable" objects - Bulkrax uses "importexport":
+ 
+- BulkraxEntryBehavior - Find `Bulkrax::Entry` records from first argument
+- PortableActiveFedoraBehavior - Use `ActiveFedora` to find the record source identifier and use that find `Bulkrax::Entry` instance
+- PortableBulkraxImporterBehavior - Defines `portable_object` as the source/subject of a job, i.e. works, collections, Bulkrax importer before they are discovered.
+- PortableGenericBehavior - Objects are passed directly and it either has a source identifier or an ID 
 
 ## Spec
 
