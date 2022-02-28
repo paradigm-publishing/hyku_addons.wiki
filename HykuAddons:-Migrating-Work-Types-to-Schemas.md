@@ -12,12 +12,20 @@ docker-compose exec web rails app:hyku_addons:model:generate_schema[anschutz_wor
 
 Manually compare the generated schema created in `config/metadata/anschutz_work.yaml` to the form which is shown in your locally development environment. 
 
-![image](https://user-images.githubusercontent.com/1199977/154705554-c2176e8d-7af3-4d9c-9e8c-25703c521963.png)
-![image](https://user-images.githubusercontent.com/1199977/154705672-e3344f82-ca32-49ce-ac99-2fb5610b4252.png)
+![Dashboard](https://user-images.githubusercontent.com/1199977/154705554-c2176e8d-7af3-4d9c-9e8c-25703c521963.png)
+![YAML](https://user-images.githubusercontent.com/1199977/154705672-e3344f82-ca32-49ce-ac99-2fb5610b4252.png)
 
 The schema generator will try its best to work out the correct fields and their settings (multiple, primary etc), however for subfields like Creator/Contributor/Editor/Funder etc, it is not possible, so pay close attention to the JSON fields. 
 
 There maybe differences in how the select fields are generated. You should be able to find most fields by consulting the existing schema YAML files. 
+
+### Views / partials
+
+Form field partials are requested from a prioritised list of locations inside of Hyrax, which is inherited from the [Hrdra Editor Gem](https://github.com/samvera/hydra-editor/blob/main/app/helpers/concerns/records_helper_behavior.rb#L45-L51). The legacy method of introducing changes to the form fields was to include a series of partials which overrode the original. As a consequence, you will need to check any partials which relate to the work type you are migrating, in order to see if there are any differences from the defaults.
+
+For instance, in the `AnschutzWork` migration, the "required" attribute was added to the `year` select of the `date_published` field, which wouldn't be immediately obvious.  
+
+### Examples
 
 Examples of common and more complicated field definitions can also be found here: https://github.com/ubiquitypress/hyku_addons/wiki/HykuAddons:-Creating-new-work-types#schema-examples
 
