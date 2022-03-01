@@ -10,3 +10,7 @@ https://github.com/ubiquitypress/hyku_addons/blob/main/app/indexers/concerns/hyk
 With that context, we are not specifically storing the parent of a search-only tenant but since that is an activerecord association between search accounts, you can use that to get the parent of  the search tenant.
 
 https://github.com/ubiquitypress/hyku_addons/blob/main/app/models/concerns/hyku_addons/account_behavior.rb#L25
+
+This test shows the search association
+
+https://github.com/ubiquitypress/hyku_addons/blob/main/spec/models/account_cross_search_spec.rb
