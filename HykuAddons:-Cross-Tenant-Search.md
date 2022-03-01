@@ -14,3 +14,10 @@ https://github.com/ubiquitypress/hyku_addons/blob/main/app/models/concerns/hyku_
 This test shows the search association
 
 https://github.com/ubiquitypress/hyku_addons/blob/main/spec/models/account_cross_search_spec.rb
+
+That will only happen for works  created before the shared search feature was deployed.  We created the Sidekiq  job below to run against such works  either model by model using the Sidekiq job below  or using the reindex_available works jobs to go throw  all models at once. For a single work just call update_index on it.
+
+https://github.com/ubiquitypress/hyku_addons/blob/main/app/jobs/hyku_addons/reindex_model_job.rb
+
+We have ran that on Denver and Colorado and I think partially on AH / colorado demo/ denver demo. Partially because when it failed we did not run it again after fixing the code. 
+But all production colorado and denver works should have account_cname populated because  I ran that job for all of them.
