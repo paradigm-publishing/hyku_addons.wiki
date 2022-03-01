@@ -1,8 +1,6 @@
-_In progress - super rough notes taken from Tom_
-
 # Import Mode
 
-This article is based around the following [Draft Pull Request](https://github.com/ubiquitypress/hyku_addons/pull/671) that was started by Tom Giles and transcribed from a conversation where Tom explained the work he had completed and issues that had arisen.
+This article is based around the following [Draft Pull Request](https://github.com/ubiquitypress/hyku_addons/pull/671) that was started by Tom Giles and transcribed from a conversation where Tom explained the work he had completed and issues that had arisen. This branch could be treated as a spike for someone else to take inspiration from and see how it was first attempted.
 
 ## Introduction
 
@@ -36,22 +34,23 @@ The HykuAddons engine.rb has a list of modules which are injected into different
 - PortableBulkraxImporterBehavior - Defines `portable_object` as the source/subject of a job, i.e. works, collections, Bulkrax importer before they are discovered.
 - PortableGenericBehavior - Objects are passed directly and it either has a source identifier or an ID 
 
-## Spec
+### Spec
 
-import_mode_spec.rb
+Inside of `import_mode_spec.rb` a loop iterates over the strategies and sets up the app according to their requirements. The only expectations are that the queue name should be correct depending on the side of the total results returned.  
 
-iterate over the strategies, check if queue name is correct depending n the size of the total. 
+### Problem
 
-## Problem
+As far as we currently know, the queue assignment is correct, however, jobs seem to be triggered with `perform_now`, which bypasses the workers queues completely - the job will run immediately within the Web process for that request. 
 
-not that the queue assignment is wrong, its that, job are triggered with perform_now, which bypassses the worker queue setup. whatever process has called the job, will immediately perform that job itself. 
+### Debugging
 
-## Debugging
+To see the jobs runnings:
 
-inside of sidekiq.yaml add to queues: 
+1) Edit your sidekiq.yml file and add the required queues for your local tenant: 
 
 ```yaml
 ---
+# ...
 :queues: 
   - export
   - import
@@ -60,32 +59,38 @@ inside of sidekiq.yaml add to queues:
   - <tenant>_import_default
 ```
 
-The pass that as an argument to the sidekiq worker in your local environment
+2) You can then pass the file location to your sidekiq worker execution command in your local environment.
 
-Inside of Dashboard Importers section, create an importer with Ubiquity Repositories CSV, using the following file: [bulkrax-import.csv](https://github.com/ubiquitypress/hyku_addons/files/8153991/bulkrax-import.csv)
+3) Inside of Dashboard Importers section, create an importer using "Ubiquity Repositories CSV" parser, and specify the following file: [bulkrax-import.csv](https://github.com/ubiquitypress/hyku_addons/files/8153991/bulkrax-import.csv)
 
-watch jobs create and added to the /sidekiq interface
+4) Watch jobs created and added to the `/sidekiq` endpoint interface. 
 
-## Perform Now
+When this is tried with `perform_later` you may find that Sidekiq cannot find the CSV file from its temp file location and will cause an error when trying to access it. 
 
-CollectionBehavior#call_collection_job - is one of the places we probably want to change `perform_now` to `perform_later`. However sidekiq cannot access the csv 
+### Perform Now
 
-HykuAddons::CsvParser#perform_method - here too
+There are a number of places where `perform_now` is called including the follow. However, as stated above, sidekiq might not be able to access the CSV:
+
++ `CollectionBehavior#call_collection_job`
++ `HykuAddons::CsvParser#perform_method`
 
 ## Next steps
 
-want to see it behave in the specs as it would in production
-look at logs and see which processes are picking up which jobs 
-web seems to run a lot of jobs when importer run, what are they? 
-when spec has bulkrax import of over threshold, then that the worker has actually performed the import
-bulkrax_dynamic_export_spec.rb - describe bulk assignment
-what happens in production mode?
+Some ideas of the next steps that could be undertaken to resolve some of the issues laid out in this article: 
 
-## issues
++ We want to see it behave in the specs as it would in production, however this has not been possible yet as the specs pass, but the actions are not being seen replicated in the dashboard importer. 
++ We need to compare the logs to see which processes are picking up which jobs 
++ The Web container seems to run a lot of jobs when importer run, what are they? 
++ When the specs have a Bulkrax import with an entry total over the threshold, then has that the worker has actually performed the import?
++ What happens when the Rails server is started in production mode?
 
-is this change too complicated for the current dev team to make, when everyone is leaving?
-being broken, cannot onboard new clients
-big financial implications if it is broken in strange ways and no one can fix it quickly
-need a proper staging environment required to ensure that `main` isn't broken
-treat branch like a code-spike, inspiration for next developer
+## Issues
+
+### Worst Case Scenario
+
+Because of the current state of developer flux, making changes to a very complicated, highly customised and critically important section of the application might not be a prudent idea at this time. If changes were made to the way this feature works that ended up causing issues preventing new customers from being onboarded, that could have real financial issues for the company. A new developer with little or no experience might not be able to fix any issues and thus no customer imports could be made. 
+
+### Possible ways to resolve
+
+In order to test this feature in a production like environment, then a staging environment would need to be created, which was separate from the current feature branch to `main` flow. This could entail having a staging environment that allowed a specific branch or commit to be deployed and so didn't require any interaction with the `main` production-ready branch. 
 
