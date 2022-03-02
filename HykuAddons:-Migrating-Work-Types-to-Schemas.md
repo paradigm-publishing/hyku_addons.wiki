@@ -148,6 +148,19 @@ expect(work.alt_title).to eq(alt_title)
 
 Other examples you can use are `spec/features/uva_work_form_spec.rb` and `spec/features/anschutz_work_form_spec.rb`.
 
+## Step 6
+
+It's important to manually compare the API response for the demo site and the API response returned from your local machine. 
+
+To access the API on your local machine, see [this wiki article](https://github.com/ubiquitypress/hyku_addons/wiki/HykuAddons:-Accessing-the-API-response). 
+
+You can then compare the JSON which is returned to the browser from each source, line by line and check for any differences.
+
+![image](https://user-images.githubusercontent.com/1199977/156370483-c77e8bb7-5fb7-414c-8253-b5267548b032.png)
+
+Please note, the images above are using a [chrome extension](https://chrome.google.com/webstore/detail/json-formatter/bcjindcccaagfpapjjmafapmmgkkhgoa?hl=en) to format the JSON for easier reading.
+
+
 ## Issues you may run into
 
 ### Finding the fields Solr Name
