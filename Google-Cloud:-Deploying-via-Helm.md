@@ -149,7 +149,7 @@ kubectl describe deployments demo-import-workers | grep Image
 # => Image:      eu.gcr.io/hyku-ucw/hyku:2.1.0-400
 ```
 
-Normally, to update a the Hyku node, you use the following: 
+Normally, to update the Hyku node, you use the following: 
 
 ```bash
 # Update the chart
@@ -161,7 +161,7 @@ The import workers however, are not upgraded with this command. This is because 
 To update a tenants import workers, which are labelled "<tenant_name>-import-workers", to the latest release: 
 
 ```bash
-# helm upgrade <tenant_name>  ubiquity-charts-hyku/tenant
+# helm upgrade <tenant_name> ubiquity-charts-hyku/tenant
 
 # So, to update the "demo" tenant
 helm upgrade demo ubiquity-charts-hyku/tenant
@@ -175,6 +175,38 @@ kubectl describe deployments demo-import-workers | grep Image
 ```
 
 Please note: this will also upgrade the frontend codebase, so you should confirm that this is ok with Rees before proceeding.
+
+## Upgrading all tenants
+
+If you wish to upgrade all of the import workers, you will have to manually run the `upgrade` command for each tenant. This means you need to know the name of each of the tenants in order to pass it to the upgrade command. This can be done by calling `kubectl describe deployments` without passing anything else. You will see a list of details for each of the nodes, including the import workers, and other services that you dont need to worry about. 
+
+In order to make it a little easier to parse, you can run the following command: 
+
+```bash
+kubectl describe deployments | grep ^Name: | grep -v [-] | awk '{ print $NF }'
+```
+
+This will look for just the name of the node and ignore any with hyphenated names like "demo-import-workers". 
+
+```bash
+anschutz
+anschutzdemo
+edemo
+fcrepo
+hyku
+ltuscdemo
+nsuoklib
+nsuoklibdemo
+pacific
+pacificdemo
+redlands
+redlandsdemo
+una
+unademo
+workers
+```
+
+As you can see from this list, there are a number that you do not need to worry about, like "fcrepo", "workers", "hyku". You will have to parse out the ones you are not interested from the list. 
 
 # Helm Notes
 
