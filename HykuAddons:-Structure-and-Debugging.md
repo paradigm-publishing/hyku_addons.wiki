@@ -14,8 +14,8 @@ The basic structure of the Ubiquity Press application, excluding a number of Gem
                             HykuBase
                                 | 
                        Hyrax-2.x    HykuAPI
-       |          |          |        |          |             |               
-  HydraEditor  Bulkrax  HyraxOrcid HyraxDOI HyraxHirmeos HyraxAutocomplete 
+       |          |          |        |          |              |               
+  HydraEditor  Bulkrax  HyraxOrcid HyraxDOI HyraxHirmeos HyraxAutopopulation 
 ```
 
 ### HykuAddons
@@ -42,6 +42,21 @@ Hyrax contains the majority of the functionality that HykuAddons relies on, and 
 
 [HydraEditor](https://github.com/samvera/hydra-editor) is where the majority of the Hyrax form related functionality is stored. This includes  the form partial hierarchy (there is a series of subdirectories that are checked in order to find the correct partial for the form field), the Simple Form fields to deal with their version of multiple fields (HykuAddons adds another version which stores JSON, allowing for ordering of field values, which isn't possible using the default non-deterministic Fedora tupples) and all functionality related to working out the correct [Form to render](https://github.com/samvera/hydra-editor/blob/main/app/controllers/concerns/records_controller_behavior.rb#L92-L118). 
 
+### HyraxDOI
+
+[HyraxDOI](https://github.com/samvera-labs/hyrax-doi) is a Gem which deals with all [DOI minting](https://datacite.org/) within HykuAddons. It was first developed for use with Hyrax, then [HykuAddons extensions](https://github.com/ubiquitypress/hyku_addons/blob/69fc24a232d4d5b590f7c00e2b3a0858ad9e105d/app/controllers/concerns/hyku_addons/doi_controller_behavior.rb#L5) were added so that it was able to properly deal with a number of customisations - including JSON Fields. 
+
+### HyraxOrcid
+
+[HyraxOrcid](https://github.com/ubiquitypress/hyrax-orcid), like HyraxDOI, was first developed for Hyrax, then extended to support HykuAddons. The Gem creates an link between a users Hyku profile and their [ORCiD](https://orcid.org/) account. They are then able to sync works that they have contributed to to their ORCiD account, as well as display their professional history on their Hyku profile. 
+
+### Hyrax Autopopulation
+
+[HyraxAutopopulation](https://github.com/ubiquitypress/hyrax-autopopulation) extends the HyraxOrcid Gem, allowing account administrators to import batches of ORCiD profiles and DOIs into their repository.
+
+### Bulkrax
+
+[Bulkrax](https://github.com/samvera-labs/bulkrax) is a Gem responsible for importing batches of customer works and is highly customised within HykuAddons. 
 
 #### Rails Root Path
 
