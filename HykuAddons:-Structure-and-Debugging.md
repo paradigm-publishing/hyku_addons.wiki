@@ -32,9 +32,15 @@ Hyku, from which HykuBase was forked, is an extension to Hyrax, which adds suppo
 
 HykuBase is pinned to the [Hyrax 2.x-stable](https://github.com/samvera/hyrax/tree/2.x-stable) branch. 
 
-Hyrax contains the majority of the functionality that HykuAddons relies on, and acts as a central point for the majority of the other related Samver Gems.  
+Hyrax contains the majority of the functionality that HykuAddons relies on, and acts as a central point for the majority of the other related Samvera Gems.  
 
+### HykuAPI
 
+[HykuAPI](https://github.com/ubiquitypress/hyku-api) is an open source Ubiquity Press product which creates a number of useful API only endpoints, which return JSON as a response. Ubiquity Press have a proprietary React based frontend that uses the API and allows for much faster response times and a customised interface. 
+
+### HydraEditor
+
+[HydraEditor](https://github.com/samvera/hydra-editor) is where the majority of the Hyrax form related functionality is stored. This includes  the form partial hierarchy (there is a series of subdirectories that are checked in order to find the correct partial for the form field), the Simple Form fields to deal with their version of multiple fields (HykuAddons adds another version which stores JSON, allowing for ordering of field values, which isn't possible using the default non-deterministic Fedora tupples) and all functionality related to working out the correct [Form to render](https://github.com/samvera/hydra-editor/blob/main/app/controllers/concerns/records_controller_behavior.rb#L92-L118). 
 
 
 #### Rails Root Path
