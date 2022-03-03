@@ -73,8 +73,9 @@ The presenter - `app/hyrax/presenters/anschutz_work_presenter.rb`:
 ```ruby
 module Hyrax
   class AnschutzWorkPresenter < Hyrax::WorkShowPresenter
-    include ::HykuAddons::WorkPresenterBehavior
+    # The order of these includes is important
     include ::HykuAddons::Schema::Presenter(:anschutz_work)
+    include ::HykuAddons::WorkPresenterBehavior
     include ::HykuAddons::PresenterDelegatable
   end
 end
