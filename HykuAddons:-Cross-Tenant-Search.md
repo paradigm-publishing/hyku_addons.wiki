@@ -12,6 +12,12 @@ In order to link the accounts inside of ActiveRecord, we link the search-only ac
 
 There is a [test](https://github.com/ubiquitypress/hyku_addons/blob/main/spec/models/account_cross_search_spec.rb) to ensure the relationship is available. 
 
+## Activate the feature
+
+To toggle the feature on or off, you go to the main Account Propriator settings, and at the bottom of the screen is a Feature Flippper. 
+![image](https://user-images.githubusercontent.com/1199977/156546989-c1b10d7a-8a9e-49c7-bbbc-26e8d545b273.png)
+
+
 ## Migration
 
 For works created before the feature was implemented, there is a [Sidekiq Job](https://github.com/ubiquitypress/hyku_addons/blob/main/app/jobs/hyku_addons/reindex_model_job.rb) to migrate them, adding any required data. 
