@@ -58,6 +58,10 @@ Hyrax contains the majority of the functionality that HykuAddons relies on, and 
 
 [Bulkrax](https://github.com/samvera-labs/bulkrax) is a Gem responsible for importing batches of customer works and is highly customised within HykuAddons. 
 
+### HyraxHirmeos
+
+[HyraxHirmeos](https://github.com/ubiquitypress/hyrax-hirmeos) is responsible for sending Hyrax works and files (along with their unique identifiers) to OPERAS/HIRMEOS so that Alt-metrics can be collected. Metrics are a traditional way to measure popularity of publications in the scientific community (i.e. how many time a paper has been cited).
+
 #### Rails Root Path
 
 The HykuBase gem is what you will find inside of `spec/internal_test_hyku`, which is used the main application in which HykuAddons engine is injected. This means that `Rails.root` will point to the `internal_test_hyku` folder inside of the Docker container. If you want to access the HykuAddons application, you can use `HykuAddons::Engine.root`. 
