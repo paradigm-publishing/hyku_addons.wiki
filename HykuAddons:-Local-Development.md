@@ -31,12 +31,7 @@ docker-compose exec web /bin/bash
 
 ## Debugging
 
-Byebug is installed and can be used in tests and the running rails server. You will need to start your web containers in 'detached' mode and then attach to the container to interact with byebug:
-
-```bash
-docker-compose up -d
-docker attach hyku_addons_web_1
-```
+Please refer to the [Debugging](https://github.com/ubiquitypress/hyku_addons/wiki/HykuAddons:-Debugging) wiki article for tips on how to debug the HA application if you run into issues.  
 
 ## Docker Runner
 
