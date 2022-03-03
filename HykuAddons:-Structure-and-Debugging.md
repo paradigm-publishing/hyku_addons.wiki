@@ -1,0 +1,99 @@
+# HykuAddons: Structure and Debugging  
+
+## Introduction 
+
+HykuAddons is based on the Samvera stack and can be a little confusing at first. There are a number of Ruby Gems which are used to encapsulate specific sets of functionality within Samvera's ecosystem of Gems and ensure that proper code isolation is achieved. This however, means that it can be tricky to find the location of the code that you are working with.  
+
+## Structure 
+
+The basic structure of the Ubiquity Press application, excluding a number of Gems for brevity, can be thought of as follows:
+
+```
+                           HykuAddons
+                                |
+                            HykuBase
+                                | 
+                       Hyrax-2.x    HykuAPI
+       |          |          |        |          |             |               
+  HydraEditor  Bulkrax  HyraxOrcid HyraxDOI HyraxHirmeos HyraxAutocomplete 
+```
+
+### HykuAddons
+
+[HykuAddons](https://github.com/ubiquitypress/hyku_addons) is a Rails engine consisting of a number of customised behaviors targeted at HykuBase. 
+
+### HykuBase
+
+[HykuBase](https://github.com/ubiquitypress/hyku_base) is an version of Hyku, before they made a number of changes that Ubiquity Press felt was not aligned to their needs. Some new features of Hyku have been cherry picked into HykuBase, however the best end goal is for HykuAddons to be upgraded and set to use the community version. 
+
+Hyku, from which HykuBase was forked, is an extension to Hyrax, which adds support for multiple tenants in a single instance of the application. This is done via the `Account` model, and uses the [Apartment](https://github.com/influitive/apartment) gem to switch between tenants (accounts). 
+
+### Hyrax
+
+HykuBase is pinned to the [Hyrax 2.x-stable](https://github.com/samvera/hyrax/tree/2.x-stable) branch. 
+
+Hyrax contains the majority of the functionality that HykuAddons relies on, and acts as a central point for the majority of the other related Samver Gems.  
+
+
+
+
+#### Rails Root Path
+
+The HykuBase gem is what you will find inside of `spec/internal_test_hyku`, which is used the main application in which HykuAddons engine is injected. This means that `Rails.root` will point to the `internal_test_hyku` folder inside of the Docker container. If you want to access the HykuAddons application, you can use `HykuAddons::Engine.root`. 
+
+#### Gemfile
+
+The HykuAddons Gemfile includes all of the gems from HykuBase, as well as a number of Ubiquity Press Gems which extend the application and where broken out from the monolith. 
+
+## Debugging
+
+### Byebug
+
+The `byebug` gem is included in development, but because of how Docker handles its processes, you must start the application in a specific way in order to have a request stop at your breakpoint. 
+
+```bash
+docker-compose up -d; docker attach hyku_addons_web_1;
+```
+
+Now when you add `byebug` to your files, you will see the prompt in your webserver logs. 
+
+### Finding a method
+
+Because of the complexity and separation of concerns within the Engines and Gems, and because of the number of overrides that HykuAddons includes, it is important to check exactly where the method you are calling resides. 
+
+For example, HykuBase overrides the `Account#switch!` method, which is [normally found here](https://github.com/ubiquitypress/hyku_base/blob/main/app/models/account.rb#L103-L106): 
+
+```ruby
+# Original switch! method
+  def switch!
+    solr_endpoint.switch!
+    fcrepo_endpoint.switch!
+    redis_endpoint.switch!
+  end
+```
+
+If you login to your console, you can find exactly where the active version of the method is: 
+
+```ruby
+2.7.4 :015 > Account.first.method(:switch!)
+ => #<Method: Account(id: integer, tenant: string, cname: string, created_at: datetime, updated_at: datetime, solr_endpoint_id: integer, fcrepo_endpoint_id: integer, name: string, redis_endpoint_id: integer, datacite_endpoint_id: integer, settings: jsonb, data: jsonb, frontend_url: string, search_only: boolean)#switch!() /home/app/app/models/concerns/hyku_addons/account_behavior.rb:66>
+ ```
+
+We can see where the method is defined and if we want to see the code, we could do the following: 
+
+```ruby
+2.7.4 :016 > puts Account.first.method(:switch!).source
+  def switch!
+    solr_endpoint.switch!
+    fcrepo_endpoint.switch!
+    redis_endpoint.switch!
+    datacite_endpoint.switch!
+    Settings.switch!(name: locale_name, settings: settings)
+    switch_host!(cname)
+    setup_tenant_cache(cache_api?)
+    switch_hyrax_orcid_credentials!
+  end
+```
+
+Using the `method` method and the `methods` method will help you track down where and how overrides are being included and which methods are contained on each class. 
+
