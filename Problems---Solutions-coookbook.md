@@ -13,7 +13,7 @@ The solution that worked was to update the SOLR index by reindexing all existing
 
 ## Problem - not loading sub-authorities
 Unable to initialize sub-authority repository_space for Qa::Authorities::Local.
-- _note repository_space is the name of a sub-authority so it could be somehing else, eg resource_types or languange or genres_
+- _note repository_space is the name of a sub-authority so it could be somehing else, eg resource_types or languange or genres etc_
 ##### Solution / Fix - for not loading sub-authorities
 Run the installers
 
