@@ -28,6 +28,9 @@ Attaching to the hyku container to run commands can be done by running:
 ```
 docker-compose exec web /bin/bash
 ```
+## Updating git submodule to pull in new hyku changes
+
+    git submodule update --remote --merge
 
 ## Debugging
 
