@@ -12,7 +12,7 @@ cname = dashboard.demo.ubiquityrepo-ah.website
 organisation_id = **** comes from work os**** 
 
 WHEN: 
-
+login into any of the hyku pods
 rails hyku_addons:sso:enable[cname,organisation_id]
 
 THEN:
