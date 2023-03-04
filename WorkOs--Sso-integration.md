@@ -23,5 +23,12 @@ SSO Enabled for dashboard.demo.ubiquityrepo-ah.website
 
 THEN:
 
-visit https://dashboard.demo.ubiquityrepo-ah.website/sso/login and you will be logged into the dashboard
+visit https://dashboard.demo.ubiquityrepo-ah.website/sso/login 
+
+and you will be logged into the dashboard!
+
+On the api, i have eposed sso_enabled. 
+
+The front end can use this to enable or disable functionality.
+
 
