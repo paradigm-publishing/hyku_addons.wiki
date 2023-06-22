@@ -8,8 +8,9 @@ Given:
 
 https://dashboard.demo.ubiquityrepo-ah.website/
 
-`cname` = `dashboard.demo.ubiquityrepo-ah.website`
-`organisation_id` = **** comes from work os**** 
+Variables:
+* `cname` = `dashboard.demo.ubiquityrepo-ah.website`
+* `organisation_id` = **** comes from work os**** 
 
 WHEN: 
 login into any of the hyku pods
