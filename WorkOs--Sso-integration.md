@@ -2,7 +2,7 @@ Prerequsites:
 - visit https://dashboard.workos.com/signin?redirect=/get-started
 - Setup a workos connection 
 - Setup a workos oganisation
-- Added the `redirect URL` to workos dashboard. It should be `url-of-tenant/sso/login`
+- Add the `redirect URL` to workos dashboard. It should be `url-of-tenant/sso/login`
 
 Given:
 
