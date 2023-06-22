@@ -1,4 +1,4 @@
-Prerequsites:
+# Prerequsites:
 - visit https://dashboard.workos.com/signin?redirect=/get-started
 - Setup a workos connection 
 - Setup a workos oganisation
