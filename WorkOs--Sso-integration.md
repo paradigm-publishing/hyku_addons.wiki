@@ -19,14 +19,11 @@ In any hyku pod in kubernetes run: `rails hyku_addons:sso:enable[cname,organisat
 
 `SSO Enabled for dashboard.demo.ubiquityrepo-ah.website`
 
-THEN:
+## Usage
 
-visit https://dashboard.demo.ubiquityrepo-ah.website/sso/login 
+* visit https://<tenant-website>/sso/login 
+* You will see a button to login via SSO
 
-and you will be logged into the dashboard!
+## API Usage
 
-On the api, i have exposed sso_enabled. 
-
-The front end can use this to enable or disable functionality.
-
-
+* `sso_enabled` is exposed to allow the front-end to enable or disable this functionality
