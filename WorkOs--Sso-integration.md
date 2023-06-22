@@ -13,8 +13,7 @@ Example Tenant Website: `https://dashboard.demo.ubiquityrepo-ah.website/`
 * `organisation_id` = **** comes from work os**** 
 
 ### Execute
-login into any of the hyku pods
-rails hyku_addons:sso:enable[cname,organisation_id]
+In any hyku pod in kubernetes run: `rails hyku_addons:sso:enable[cname,organisation_id]`
 
 ## Output
 
