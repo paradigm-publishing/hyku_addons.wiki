@@ -1,25 +1,24 @@
-# Prerequsites:
+## Prerequsites:
 - visit https://dashboard.workos.com/signin?redirect=/get-started
 - Setup a workos connection 
 - Setup a workos oganisation
 - Add the `redirect URL` to workos dashboard. It should be `url-of-tenant/sso/login`
 
-Given:
+## Setup
 
-https://dashboard.demo.ubiquityrepo-ah.website/
+Example Tenant Website: `https://dashboard.demo.ubiquityrepo-ah.website/`
 
-Variables:
+### Variables
 * `cname` = `dashboard.demo.ubiquityrepo-ah.website`
 * `organisation_id` = **** comes from work os**** 
 
-WHEN: 
+### Execute
 login into any of the hyku pods
 rails hyku_addons:sso:enable[cname,organisation_id]
 
-THEN:
+## Output
 
-you will see:
-SSO Enabled for dashboard.demo.ubiquityrepo-ah.website
+`SSO Enabled for dashboard.demo.ubiquityrepo-ah.website`
 
 THEN:
 
